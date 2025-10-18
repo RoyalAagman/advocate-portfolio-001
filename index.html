@@ -1,0 +1,580 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shashank Singh - Advocate Portfolio</title>
+    <style>
+        /* Global Styles & Reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f8f8f8; /* Very light grey for background to maintain readability */
+            color: #333; /* Dark grey for main text */
+            scroll-behavior: smooth; /* Smooth scrolling for anchor links */
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            color: #000; /* Pure black for headings */
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 2.8em;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            font-size: 2em;
+            border-bottom: 2px solid #000; /* Underline for section titles */
+            padding-bottom: 10px;
+            margin-top: 40px;
+            margin-bottom: 25px;
+        }
+
+        h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style: none; /* Remove default bullet points */
+            padding-left: 0;
+            margin-bottom: 15px;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 25px; /* Space for custom bullet */
+            margin-bottom: 8px;
+        }
+
+        ul li::before {
+            content: '•'; /* Custom bullet point */
+            color: #000;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        a {
+            color: #000;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: #555;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #fff;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Subtle shadow for depth */
+            position: sticky; /* Fixed navigation bar */
+            top: 0;
+            z-index: 1000; /* Ensure nav is always on top */
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px; /* Space between nav items */
+            margin-bottom: 0;
+        }
+
+        nav ul li::before {
+            content: none; /* Remove custom bullet for nav items */
+        }
+
+        nav a {
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #000;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%; /* Underline effect on hover/active */
+        }
+
+        /* Hero Section (Introduction) */
+        .hero {
+            background-color: #000; /* Black background for hero */
+            color: #fff; /* White text for hero */
+            padding: 80px 20px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            max-width: 600px;
+            margin: 20px auto 30px auto;
+        }
+
+        /* General Button Styles */
+        .btn {
+            display: inline-block;
+            background-color: #000;
+            color: #fff;
+            padding: 12px 25px;
+            border: 2px solid #000;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #333; /* Darker grey on hover */
+            border-color: #333;
+        }
+        
+        /* Outline Button Style */
+        .btn-outline {
+            background-color: transparent;
+            color: #000;
+            border: 2px solid #000;
+        }
+
+        .btn-outline:hover {
+            background-color: #000;
+            color: #fff;
+        }
+
+
+        /* Section Styling */
+        section {
+            padding: 60px 0;
+        }
+
+        section:nth-of-type(odd) {
+            background-color: #f0f0f0; /* Slightly darker grey for alternating sections for visual separation */
+        }
+
+        /* Fee Structure specific styles */
+        .fee-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 10px 0;
+            border-bottom: 1px dotted #ccc; /* Dotted line for separation */
+        }
+
+        .fee-item:last-child {
+            border-bottom: none;
+        }
+
+        .fee-item span:first-child {
+            font-weight: bold;
+        }
+
+        .fee-item span:last-child {
+            font-style: italic;
+        }
+
+        /* Contact Section */
+        .contact-info {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .contact-info p {
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 0.9em;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 1001; /* Sit on top of everything */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if content is too big */
+            background-color: rgba(0,0,0,0.7); /* Black w/ opacity for overlay */
+            justify-content: center; /* Center content horizontally */
+            align-items: center; /* Center content vertically */
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 30px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 500px; /* Max width for modal */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            position: relative;
+            text-align: center;
+            color: #333;
+        }
+
+        .close-button {
+            color: #aaa;
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-button:hover,
+        .close-button:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .modal-content h3 {
+            color: #000;
+            margin-bottom: 20px;
+        }
+
+        .modal-content p {
+            margin-bottom: 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2em;
+            }
+            h2 {
+                font-size: 1.8em;
+            }
+            nav ul {
+                flex-direction: column; /* Stack nav items vertically on small screens */
+                gap: 15px;
+            }
+            nav .container {
+                flex-direction: column;
+            }
+            .hero {
+                padding: 60px 20px;
+            }
+            .container {
+                padding: 15px;
+            }
+            .fee-item {
+                flex-direction: column; /* Stack fee item description on small screens */
+                align-items: flex-start;
+            }
+            .fee-item span:last-child {
+                margin-left: 0;
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Expertise</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#fees">Fee Structure</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1>Shashank Singh</h1>
+            <p>Advocate & Legal Consultant</p>
+            <p>Dedicated to providing exceptional legal counsel and representation with integrity and commitment.</p>
+            <button id="contactHeroBtn" class="btn">Connect Now</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="about" class="container">
+            <h2>About Shashank Singh</h2>
+            <p>Shashank Singh is a seasoned advocate with a profound commitment to justice and client advocacy. With a career spanning several years, he has established a reputation for his meticulous approach, deep understanding of legal complexities, and unwavering dedication to achieving favorable outcomes for his clients. Shashank believes in clear communication and transparent processes, ensuring clients are well-informed at every stage of their legal journey.</p>
+            <p>His practice is built on the pillars of integrity, professionalism, and a client-centric philosophy. Shashank prides himself on offering personalized legal solutions tailored to the unique needs and circumstances of each case, whether it involves complex litigation or straightforward legal advice.</p>
+        </section>
+
+        <section id="skills" class="container">
+            <h2>Areas of Expertise</h2>
+            <ul>
+                <li><strong>Civil Litigation:</strong> Handling a wide range of civil disputes, property matters, contractual disagreements, and specific relief cases.</li>
+                <li><strong>Criminal Defense:</strong> Representing clients in various criminal matters, from bail applications to trial defense, ensuring due process and fair representation.</li>
+                <li><strong>Family Law:</strong> Expert guidance and representation in divorce, child custody, alimony, and other family-related legal issues.</li>
+                <li><strong>Corporate Law:</strong> Advising businesses on regulatory compliance, contract drafting, corporate governance, and commercial disputes.</li>
+                <li><strong>Consumer Protection:</strong> Advocating for consumer rights in cases of product defects, service deficiencies, and unfair trade practices.</li>
+                <li><strong>Real Estate Law:</strong> Expertise in property transactions, disputes, land acquisition, and tenancy matters.</li>
+            </ul>
+            <p>Shashank's expertise covers a broad spectrum of legal domains, ensuring comprehensive support for diverse client needs.</p>
+        </section>
+
+        <section id="experience" class="container">
+            <h2>Professional Experience</h2>
+            <ul>
+                <li><strong>Senior Advocate, Legal Eagles LLP (20XX - Present):</strong> Lead counsel for significant litigation cases, advising corporate clients, and mentoring junior associates.</li>
+                <li><strong>Associate Advocate, Justice Chambers (20XX - 20XX):</strong> Managed a portfolio of civil and criminal cases, drafted legal documents, and appeared in various courts and tribunals.</li>
+                <li><strong>Legal Intern, High Court of [State Name] (20XX - 20XX):</strong> Gained invaluable insights into court procedures and legal research, assisting in case preparation and documentation.</li>
+            </ul>
+            <p>Throughout his career, Shashank has successfully represented numerous clients, demonstrating a consistent record of legal acumen and strategic advocacy.</p>
+        </section>
+
+        <section id="fees" class="container">
+            <h2>Fee Structure</h2>
+            <p>Shashank Singh is committed to transparency regarding legal fees. The cost of legal services can vary significantly based on the complexity of the case, the time required, and the specific services rendered. A detailed discussion about fees will be conducted during the initial consultation to ensure complete clarity.</p>
+            
+            <div class="fee-item">
+                <span>Initial Consultation</span>
+                <span>[Placeholder: e.g., INR 2000 for 45 minutes / Free for 15 minutes introductory call]</span>
+            </div>
+            <div class="fee-item">
+                <span>Hourly Rate</span>
+                <span>[Placeholder: e.g., INR 5000 per hour, depending on case complexity and urgency]</span>
+            </div>
+            <div class="fee-item">
+                <span>Flat Fee</span>
+                <span>Available for specific services like contract drafting, certain types of petitions, or uncontested matters. A fixed fee will be quoted after initial case evaluation.</span>
+            </div>
+            <div class="fee-item">
+                <span>Retainer Basis</span>
+                <span>Applicable for ongoing legal advisory services to businesses or individuals requiring continuous legal support. Terms vary based on the scope and duration of engagement.</span>
+            </div>
+            <div class="fee-item">
+                <span>Contingency Fees</span>
+                <span>[Placeholder: Available only in specific types of cases as permitted by law, percentage and conditions to be discussed and agreed upon.]</span>
+            </div>
+            <p><strong>Note:</strong> All fees are subject to agreement and may not include court filing fees, expert witness fees, travel expenses, or other disbursements. A clear engagement letter detailing the scope of work and fee arrangements will be provided prior to commencing any work.</p>
+        </section>
+
+        <section id="contact" class="container">
+            <h2>Contact Shashank Singh</h2>
+            <p>If you require legal assistance or wish to discuss your case, please do not hesitate to reach out. Confidentiality and prompt response are assured.</p>
+            <div class="contact-info">
+                <p><strong>Email:</strong> <a href="mailto:contact@shashanksinghadvocate.com">contact@shashanksinghadvocate.com</a></p>
+                <p><strong>Phone:</strong> <a href="tel:+919876543210">+91 98765 43210</a></p>
+                <p><strong>Office Address:</strong> [Placeholder: Suite 101, Legal Chambers, MG Road, New Delhi, 110001]</p>
+                <button id="contactModalBtn" class="btn btn-outline">Send a Message</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="currentYear"></span> Shashank Singh - Advocate. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- The Contact Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3>Get in Touch with Shashank Singh</h3>
+            <p>For inquiries or to schedule a consultation, please use the details below:</p>
+            <p><strong>Email:</strong> <a href="mailto:contact@shashanksinghadvocate.com">contact@shashanksinghadvocate.com</a></p>
+            <p><strong>Phone:</strong> <a href="tel:+919876543210">+91 98765 43210</a></p>
+            <p>We aim to respond to all queries within 24-48 hours. Thank you for considering Shashank Singh for your legal needs.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault(); // Prevent default anchor jump behavior
+
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+
+                    if (targetElement) {
+                        // Calculate offset to account for fixed navigation bar height
+                        const navHeight = document.querySelector('nav').offsetHeight;
+                        const elementPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
+                        const offsetPosition = elementPosition - navHeight - 10; // -10 for a little extra padding above the section
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: "smooth"
+                        });
+
+                        // Optional: Update URL hash without causing a page jump
+                        if (history.pushState) {
+                            history.pushState(null, null, targetId);
+                        } else {
+                            location.hash = targetId;
+                        }
+
+                        // Remove 'active' class from all nav items
+                        document.querySelectorAll('nav a').forEach(item => {
+                            item.classList.remove('active');
+                        });
+                        // Add 'active' class to the clicked item
+                        this.classList.add('active');
+                    } else {
+                        // Error handling: log if the target element for smooth scroll is not found
+                        console.error('Smooth scroll target element not found:', targetId);
+                    }
+                });
+            });
+
+            // Set current year in the footer
+            const currentYearSpan = document.getElementById('currentYear');
+            if (currentYearSpan) {
+                currentYearSpan.textContent = new Date().getFullYear();
+            } else {
+                console.error('Element with ID "currentYear" not found for footer year.');
+            }
+
+            // Modal functionality for Contact Button(s)
+            const contactModal = document.getElementById('contactModal');
+            const closeButton = document.querySelector('.close-button');
+            const contactHeroBtn = document.getElementById('contactHeroBtn'); // Button in Hero section
+            const contactModalBtn = document.getElementById('contactModalBtn'); // Button in Contact section
+
+            // Function to open the modal
+            function openModal() {
+                if (contactModal) {
+                    contactModal.style.display = 'flex'; // Use flex to center the modal content
+                } else {
+                    console.error('Contact modal element not found.');
+                }
+            }
+
+            // Function to close the modal
+            function closeModal() {
+                if (contactModal) {
+                    contactModal.style.display = 'none';
+                }
+            }
+
+            // Event listeners for opening modal from hero section
+            if (contactHeroBtn) {
+                contactHeroBtn.addEventListener('click', openModal);
+            } else {
+                console.warn('Hero contact button (ID "contactHeroBtn") not found.');
+            }
+
+            // Event listeners for opening modal from contact section
+            if (contactModalBtn) {
+                contactModalBtn.addEventListener('click', openModal);
+            } else {
+                console.warn('Contact section button (ID "contactModalBtn") not found.');
+            }
+
+            // Event listener for closing modal via 'X' button
+            if (closeButton) {
+                closeButton.addEventListener('click', closeModal);
+            } else {
+                console.error('Close button for modal not found.');
+            }
+
+            // Close modal when clicking outside of the modal content
+            window.addEventListener('click', function(event) {
+                if (event.target === contactModal) {
+                    closeModal();
+                }
+            });
+
+            // Keyboard accessibility: close modal with 'Escape' key
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape' && contactModal && contactModal.style.display === 'flex') {
+                    closeModal();
+                }
+            });
+
+            // Optional: Highlight active navigation item on scroll
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            const navBar = document.querySelector('nav');
+
+            function highlightNavLink() {
+                let currentActiveSectionId = '';
+                const navHeight = navBar ? navBar.offsetHeight : 0; // Get nav height for accurate scrolling
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - navHeight - 20; // Adjust for nav height and extra padding
+                    const sectionBottom = sectionTop + section.offsetHeight;
+
+                    if (pageYOffset >= sectionTop && pageYOffset < sectionBottom) {
+                        currentActiveSectionId = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(currentActiveSectionId)) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+
+            // Attach scroll event listener for active link highlighting
+            window.addEventListener('scroll', highlightNavLink);
+            // Call on load to set initial active state, especially if page loads at a specific hash
+            highlightNavLink();
+
+            // Set initial active state if URL hash is present on page load
+            if (window.location.hash) {
+                const initialHash = window.location.hash;
+                const correspondingLink = document.querySelector(`nav a[href="${initialHash}"]`);
+                if (correspondingLink) {
+                    correspondingLink.classList.add('active');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
